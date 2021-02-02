@@ -32,6 +32,14 @@ NOTE: If all products within a variant offer are marked as is_variant, Incito wi
 * **Don't submit** _is_variant_ **if your product is not a variant**. If your product is similar to other products, but not specifically a variant, don't submit _is_variant_. Some examples of products that are not variants include assorted items (a suit consisting of a jacket and pants) or any other set of dissimilar items that are sold together (a set of bath accessories).
 * **Don't use** _is_variant_ **for unsupported variants**. If your product varies by an unsupported attribute (such as car make and model), or if your product is a build-to-order custom good with a larger number of variants (more than 30), then don't use _is_variant_ to indicate your variants.
 
+#### Supported variant attributes
+* color
+* gender
+* size
+* size_system
+* material
+
+
 ### **Example**:
 ```Javascript
 items: [
