@@ -20,6 +20,38 @@ Multi-product offerings are composed of several products that are grouped by a s
 # Product-Variation Offering
 <img src="https://s3.eu-west-1.amazonaws.com/sgn-prd-bumblebee/uploads/sbvLGSW3pcr347a4RXaw6" width="500">
 
+### **Minimum reqirements**
+* `group_id`: Product-variation offerings require the presence of a unique `group_id` on each product within the offering.
+* `is_variant`: Every variant within the offer needs a boolean value indicating that it's a variation product.
+* `color`, `size`, etc: Every product in a variation offering needs to contain information about the specific feature in which it varies from the other (if exists the main item) products.
+
+NOTE: If all products within a variant offer are marked as is_variant, Incito will show all products as they appear equally important, whereas Incito will only show the main item if 4 out of 5 items are marked as is_variant, indicating that they are a variation of the 5th product.
+
+### Best practices
+* **Don't mix up** _group_id_ **and** _id_ **attributes**. Use the _id_ attribute to uniquely identify a single product, and use _group_id_ to group together several products as a group.
+* **Don't submit** _is_variant_ **if your product is not a variant**. If your product is similar to other products, but not specifically a variant, don't submit _is_variant_. Some examples of products that are not variants include assorted items (a suit consisting of a jacket and pants) or any other set of dissimilar items that are sold together (a set of bath accessories).
+* **Don't use** _is_variant_ **for unsupported variants**. If your product varies by an unsupported attribute (such as car make and model), or if your product is a build-to-order custom good with a larger number of variants (more than 30), then don't use _is_variant_ to indicate your variants.
+
+### **Example**:
+```Javascript
+items: [
+    {
+       id: 'AB23C',
+       title: 'Galaxy S20 FE',
+       color: 'Black',
+       group_id: '447BDG',
+       is_variant: true
+    },
+    {
+       id: 'AB23D',
+       title: 'Galaxy S20 FE',
+       color: 'Red',
+       group_id: '447BDG',
+       is_variant: true
+    }
+]
+```
+
 # Bundle Offering
 
 # Collection Offering
